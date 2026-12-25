@@ -43,7 +43,10 @@ jobs:
           fetch-depth: 0
 
       - name: Get CMake
-        uses: lukka/get-cmake@latest
+        uses: lukka/get-cmake@bfa51c43844b33e09e8759b33b95d6b66f879944
+        with:
+          # Keep strict preset diagnostics while the project uses directory-wide link_libraries.
+          cmakeVersion: '4.2.3'
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v6
