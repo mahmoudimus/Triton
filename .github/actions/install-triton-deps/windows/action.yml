@@ -52,7 +52,7 @@ runs:
       run: |
         curl.exe -sSL --fail --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 600 `
           -o "z3-4.16.0-x64-win.zip" "https://github.com/Z3Prover/z3/releases/download/z3-4.16.0/z3-4.16.0-x64-win.zip"
-        unzip -q z3-4.16.0-x64-win.zip
+        cmake -E tar xf z3-4.16.0-x64-win.zip
         echo "Z3_INCLUDE_DIRS=$env:GITHUB_WORKSPACE\z3-4.16.0-x64-win\include" >> $env:GITHUB_ENV
         echo "Z3_LIBRARIES=$env:GITHUB_WORKSPACE\z3-4.16.0-x64-win\bin\libz3.lib" >> $env:GITHUB_ENV
         echo "Z3_BIN_DIR=$env:GITHUB_WORKSPACE\z3-4.16.0-x64-win\bin" >> $env:GITHUB_ENV
@@ -75,7 +75,11 @@ runs:
         # --max-time 600 --retry 5 a stalled transfer burns an hour before failing.
         curl.exe -sSL --fail --retry 3 --retry-all-errors --retry-delay 5 --connect-timeout 20 --max-time 120 `
           -o "capstone-${{ inputs.capstone-version }}.tar.xz" "https://github.com/capstone-engine/capstone/releases/download/${{ inputs.capstone-version }}/capstone-${{ inputs.capstone-version }}.tar.xz"
-        tar -xf capstone-${{ inputs.capstone-version }}.tar.xz
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Write-Host "Extracting Capstone with CMake"
+        cmake -E tar xf capstone-${{ inputs.capstone-version }}.tar.xz
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Write-Host "Configuring Capstone"
         cd capstone-${{ inputs.capstone-version }}
         # Deliberately the default Visual Studio generator. Ninja puts outputs in
         # build/ rather than build/Release/, and capstone's install script then
