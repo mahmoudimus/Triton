@@ -12,9 +12,9 @@ jobs:
         os:
           - macos-latest
           - ubuntu-latest
-          - windows-latest
+          - windows-2022
         include:
-          - os: windows-latest
+          - os: windows-2022
             platform: windows
             arch: x64
             vcpkg-triplet: x64-windows-static-release-md
